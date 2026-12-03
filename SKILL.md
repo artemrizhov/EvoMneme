@@ -41,14 +41,16 @@ stdout JSON and API result contracts remain unchanged. Read both streams.
 
 ## Choose the session workflow
 
+**If launched as the EvoMneme memory companion**, load only [your role instructions](references/memory-companion.md) after this live skill. They define how to use the bound graph and parent history. Source investigation, primary task work, workflow selection and graph maintenance in this skill belong to the development agent. Other agents do not load the companion guide.
+
 Read the effective host project instructions (in Codex, `AGENTS.md` and applicable overrides). Use the workflow selected for this environment, permission profile and current settings:
 
-- **Assisted** — read [the assisted workflow](references/workflow-assisted.md) when the host has verified and selected a task-lifetime memory companion. Only the main agent starts a companion. Subagents follow their assigned role.
+- **Assisted** — the main agent reads [the parent's assisted workflow](references/workflow-assisted.md) when the host has verified and selected a task-lifetime memory companion. Only the main agent starts a companion. Other subagents follow their assigned roles.
 - **Direct** — read [the direct workflow](references/workflow-direct.md) when the host has selected agent-led retrieval and maintenance.
 
 Load only the selected guide. If a choice is missing, ambiguous or no longer matches the current settings, including in an already-connected host, perform [workflow selection](references/integration.md#select-or-verify-the-workflow) now. Verify the available mode and update the effective project instructions so the next matching session can reuse it. A current contract stamp alone does not establish a workflow choice. Follow the [host integration contract](#host-integration-contract) for older receipts. The main agent or integrating agent owns selection and repairs; a subagent reports a missing or conflicting choice to its parent.
 
-Both workflows use the same [development checkpoints](references/development.md) for retrieval, evidence, reconciliation and handoff. Apply the parts relevant to your role. Keep using the authorized store and its existing data.
+Development agents in both workflows use the same [development checkpoints](references/development.md) for retrieval, evidence, reconciliation and handoff. Keep using the authorized store and its existing data.
 
 ## Graph commands and advanced SQL
 

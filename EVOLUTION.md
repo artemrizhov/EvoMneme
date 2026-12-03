@@ -1,5 +1,15 @@
 # Operational evolution
 
+## 2026-12-03 — Give the memory companion its own graph-only role
+
+In a short README lookup, the companion repeated a search already completed
+by the parent. The assisted workflow now launches the companion with just
+the skill and role-guide references. The companion searches stored knowledge
+and uses parent history to interpret it. The parent reads project sources,
+does the task and decides what to record. An ordinary graph read is allowed
+on read-only tasks even when it records access in a database log table. A
+missing graph result or an explicit restriction on access logging is reported.
+
 ## 2026-12-03 — Select a memory workflow for each host environment
 
 Contract 2 adds an end-to-end capability check and a persistent choice in the

@@ -78,7 +78,7 @@ This query uses schema v3. The executor remains generic SQL transport; schema go
 
 ## Autonomy and limits
 
-During [workflow selection](references/integration.md#select-or-verify-the-workflow), the agent tests the current host and saves the applicable mode in the project's instructions. Existing connections without a choice go through the same selection. In direct mode the development agent retrieves and maintains knowledge itself. In assisted mode one memory companion follows the task, looks up related evidence and sends findings, including late arrivals. At step boundaries it suggests what may be worth keeping. The development agent decides what to record and makes the updates.
+During [workflow selection](references/integration.md#select-or-verify-the-workflow), the agent tests the current host and saves the applicable mode in the project's instructions. Existing connections without a choice go through the same selection. In direct mode the development agent retrieves and maintains knowledge itself. In assisted mode the parent starts one companion with a pointer to its EvoMneme role guide. The companion follows the task history, searches only the bound graph for related knowledge and sends findings, including late arrivals and suggestions for what to keep. The parent checks project files, does the user's work and decides what to record.
 
 The primary focus is software development across languages and frameworks; other project types may use the same mechanism. No external analyzer, service, agent framework, additional skill, or installed dependency beyond SQLite and its libraries is required. The optional Python executor does not load the skill by itself.
 

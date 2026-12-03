@@ -72,9 +72,9 @@ Load it for supported subagents too. Keep knowledge in this host's local store.
 Use assisted in <verified environment and worktree context> when its tested
 agent capabilities and permissions apply to this task.
 Use direct in <verified environment and worktree context for direct>.
-If no verified preference applies, follow the live skill's selection procedure
-and update this rule.
-Load only the workflow reference selected by SKILL.md.
+If no verified preference applies, the main agent follows the live skill's
+selection procedure and updates this rule.
+Load only the guide SKILL.md selects for your workflow and role.
 If the live file is unavailable, report the connection incomplete.
 ```
 
