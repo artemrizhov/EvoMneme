@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sys
 
-REQUIRED_CONTRACT = 1
+REQUIRED_CONTRACT = 2
 REQUIRED_SCHEMA = 3
 RECEIPT = Path('.evomneme/connection.json')
 _cli_active = ContextVar('evomneme_contract_cli', default=False)
@@ -39,14 +39,17 @@ def status(data):
         return 'unsupported receipt format; inspect receipt before recovery'
     accepted = data.get('integration_contract_version')
     schema = data.get('verified_schema_version')
-    if accepted is None:
+    if 'integration_contract_version' not in data:
         return 'unversioned host; inspect existing integration and every published transition'
     if type(accepted) is not int or accepted < 1:
         return 'invalid accepted contract version; inspect receipt before recovery'
     if accepted > REQUIRED_CONTRACT:
         return 'host contract is newer than this tool; use a compatible tool, never downgrade'
     if accepted < REQUIRED_CONTRACT:
-        return 'pending integration transitions ' + str(accepted + 1) + '..' + str(REQUIRED_CONTRACT)
+        first = accepted + 1
+        if first == REQUIRED_CONTRACT:
+            return f'pending integration transition {first}'
+        return f'pending integration transitions {first}..{REQUIRED_CONTRACT}'
     if type(schema) is not int or schema != REQUIRED_SCHEMA:
         return 'verified schema is missing/incompatible; inspect actual database and published migrations'
     return None

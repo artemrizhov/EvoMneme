@@ -4,7 +4,7 @@ Run directly to print measured lookup/command counts and returned UTF-8 bytes.
 Counts describe these fixed tasks, not an efficiency improvement or SQL counts.
 No host receipt or knowledge database is opened: discovery is bound to the fixture.
 """
-from contextlib import closing, redirect_stderr, redirect_stdout
+from contextlib import chdir, closing, redirect_stderr, redirect_stdout
 import hashlib
 import io
 import json
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from evomneme_cli import main
 from evomneme_connection import Connection
+from evomneme_contract import RECEIPT, REQUIRED_CONTRACT, REQUIRED_SCHEMA
 
 
 SOURCE_PATH = 'src/jobs.py'
@@ -114,6 +115,15 @@ class JobControlFixture:
                       'SQLite context rolls back the insert when RuntimeError escapes.', self.line('with db:'))
             self.edge(db, 'retired-handler', 'run', 'old-handler', 'handles_error',
                       'Historical route; no longer supported by source.', 91, validity='stale')
+        # The CLI checks the working directory before its mocked graph discovery.
+        receipt = self.project / RECEIPT
+        receipt.parent.mkdir()
+        receipt.write_text(json.dumps({
+            'version': 1,
+            'database': str(self.path),
+            'integration_contract_version': REQUIRED_CONTRACT,
+            'verified_schema_version': REQUIRED_SCHEMA,
+        }), encoding='utf-8')
 
     @staticmethod
     def line(fragment, source=SOURCE):
@@ -150,16 +160,20 @@ class RetrievalControls(unittest.TestCase):
         self.lookup_count = 0
         self.command_count = 0
 
+    def run_cli(self, tokens):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with chdir(self.fixture.project), \
+                mock.patch('evomneme_connection.discover', return_value=self.fixture.connection), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            result = main(list(tokens))
+        self.assertEqual((result, stderr.getvalue()), (0, ''))
+        return stdout.getvalue()
+
     def lookup(self, *tokens):
         """One actual bound CLI invocation; wrappers/newlines count toward bytes."""
         self.lookup_count += 1
         self.command_count += 1 + tokens.count('--next')
-        stdout, stderr = io.StringIO(), io.StringIO()
-        with mock.patch('evomneme_connection.discover', return_value=self.fixture.connection), \
-                redirect_stdout(stdout), redirect_stderr(stderr):
-            result = main(list(tokens))
-        self.assertEqual((result, stderr.getvalue()), (0, ''))
-        output = stdout.getvalue()
+        output = self.run_cli(tokens)
         self.outputs.append(output)
         return output
 
@@ -277,11 +291,7 @@ class RetrievalControls(unittest.TestCase):
                 tokens.append('--next')
             tokens.extend(command)
         # Mutation is exercised but excluded from retrieval cost measurements.
-        stdout, stderr = io.StringIO(), io.StringIO()
-        with mock.patch('evomneme_connection.discover', return_value=self.fixture.connection), \
-                redirect_stdout(stdout), redirect_stderr(stderr):
-            result = main(tokens)
-        self.assertEqual((result, stderr.getvalue()), (0, ''))
+        self.run_cli(tokens)
         after = self.lookup('references', SOURCE_PATH)
         self.assertIn('source_hash: ' + digest, after)
         for id_ in ('old-handler', 'retired-handler', 'proof-retired-handler'):

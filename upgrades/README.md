@@ -1,6 +1,6 @@
 # Host integration contract upgrades
 
-Required contract: **1**. Required database schema: **3**. Runtime constant:
+Required contract **2**, database schema **3**. Runtime constant
 `scripts/evomneme_contract.py`. These versions are independent of receipt format
 `version: 1`, source revision, instruction edits, and SQLite's internal schema
 cookie. Bump the contract **only when an existing authorized host must change
@@ -13,7 +13,9 @@ Publish one immutable numbered transition for every increment, including concret
 checks, migrations/semantic updates, constraints, verification and recovery.
 Never rewrite a published transition to demand new work: publish the next one.
 Keep the required version here, in the live skill and runtime constant aligned.
-Transitions: [unversioned → 1](0001-integration-tracking.md).
+
+1. [Unversioned → 1](0001-integration-tracking.md)
+2. [1 → 2](0002-workflow-selection.md)
 
 ## Agent procedure
 
@@ -35,7 +37,8 @@ Transitions: [unversioned → 1](0001-integration-tracking.md).
    evomneme accept-integration --from-version unversioned --to-version 1 --verification "Actual host checks, completed changes, evidence and limitations"
    ```
 
-   For subsequent transitions use the previous integer as `--from-version`.
+   After completing transition 0002, use `--from-version 1 --to-version 2` with
+   the verification evidence for workflow selection and persistence.
    The command validates real binding, root and controlled schema before writing;
    its verification text is an **agent attestation**, never a machine proof of
    semantic completion. Do not invoke it while required upgrade work remains.
@@ -53,14 +56,20 @@ resolve it or continue without migration. Preserve the old version and warning
 until completion. Continuing grants no incompatible-schema access, failed-tool
 bypass or extra permissions.
 
+Even with an accepted contract 2, use [workflow selection and verification](../references/integration.md#select-or-verify-the-workflow)
+when no verified preference applies to the current context. Record the verified
+preference in the effective project instructions and preserve the acceptance
+history. Use the same procedure after changes to the tested capabilities or
+permissions invalidate a preference.
+
 ## Diagnostics, streams and coverage
 
 The checker reads a bounded local JSON receipt (up to 256 KiB), path metadata and
 in-process constants. It adds no Git/subprocess, SQL/schema scan, hashing, network
 or transition-file parsing. Existing source freshness Git calls remain separate.
-It checks accepted contract and *recorded* schema only; actual schema validation
-continues independently on controlled graph/viewer routes and during acceptance.
-Hand editing current numbers cannot certify migration or suppress agent duties.
+It checks the accepted contract and *recorded* schema. The agent checks effective
+instructions and workflow evidence. Actual schema validation continues
+independently on controlled graph/viewer routes and during acceptance.
 
 Bound `evomneme` invocations (navigation, mutations, diagnostics, references,
 chains, connect, install and acceptance) diagnose before argument parsing,

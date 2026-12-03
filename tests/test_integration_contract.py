@@ -59,17 +59,20 @@ class IntegrationContractTests(unittest.TestCase):
         self.assertIn('unversioned', contract.diagnostic(start=self.project, bound=True))
         self.data.update(integration_contract_version=1, verified_schema_version=3)
         self.save()
-        self.assertIsNone(contract.diagnostic(start=self.project, bound=True))
+        self.assertIn('pending integration transition 2;', contract.diagnostic(start=self.project, bound=True))
         with patch.object(contract, 'REQUIRED_CONTRACT', 3):
             self.assertIn('2..3', contract.diagnostic(start=self.project, bound=True))
         self.data['integration_contract_version'] = 2
         self.save()
+        self.assertIsNone(contract.diagnostic(start=self.project, bound=True))
+        self.data['integration_contract_version'] = 3
+        self.save()
         self.assertIn('never downgrade', contract.diagnostic(start=self.project, bound=True))
-        for value in (True, '1', 0, -1):
+        for value in (None, True, '1', 0, -1):
             self.data['integration_contract_version'] = value
             self.save()
             self.assertIn('invalid accepted', contract.diagnostic(start=self.project, bound=True))
-        self.data.update(integration_contract_version=1, verified_schema_version='3')
+        self.data.update(integration_contract_version=2, verified_schema_version='3')
         self.save()
         self.assertIn('schema is missing/incompatible', contract.diagnostic(start=self.project, bound=True))
 
@@ -95,7 +98,7 @@ class IntegrationContractTests(unittest.TestCase):
         self.assertEqual(data['verified_schema_version'], 3)
         self.assertEqual(data['integration_verifications'][0]['from_version'], 'unversioned')
         self.assertEqual(before, self.database.read_bytes())
-        self.assertIsNone(contract.diagnostic(start=self.project, bound=True))
+        self.assertIn('pending integration transition 2;', contract.diagnostic(start=self.project, bound=True))
         with self.assertRaises(ValueError):
             self.accept()
         with self.assertRaises(ValueError):
@@ -107,10 +110,10 @@ class IntegrationContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.accept(**options)
             self.assertEqual(before, self.receipt.read_bytes())
-        self.data['integration_contract_version'] = 2
+        self.data['integration_contract_version'] = 3
         self.save()
         with self.assertRaises(ValueError):
-            self.accept(from_version='2', to_version=1)
+            self.accept(from_version='3', to_version=2)
         del self.data['integration_contract_version']
         self.data['project_identity'] = 'wrong'
         self.save()
@@ -145,28 +148,44 @@ class IntegrationContractTests(unittest.TestCase):
         self.assertEqual(json.loads(self.receipt.read_text(encoding='utf-8'))['integration_contract_version'], 1)
 
     def test_setup_does_not_certify_new_or_old_host(self):
+        args = argparse.Namespace(database=self.database, scope='main', root_id='root',
+                                  project=self.project, canonical_root=None, shell=None)
         for existing in (True, False):
             if not existing:
                 self.receipt.unlink()
-            args = argparse.Namespace(database=self.database, scope='main', root_id='root',
-                                      project=self.project, canonical_root=None, shell=None)
             with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                 connection.run_setup(args)
             self.assertNotIn('integration_contract_version', json.loads(self.receipt.read_text(encoding='utf-8')))
+        self.accept()
+        accepted = contract.read_receipt(self.receipt)
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            connection.run_setup(args)
+        self.assertEqual(contract.read_receipt(self.receipt), accepted)
 
     def test_sequential_transitions_and_cli_acceptance(self):
+        before = self.database.read_bytes()
         result = self.command('evomneme_cli.py', 'accept-integration', '--from-version', 'unversioned',
                               '--to-version', '1', '--verification', 'Fixture binding/schema/loader inspected; environment limits recorded')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(result.stderr.startswith('EvoMneme integration contract:'))
-        with patch.object(connection, 'REQUIRED_CONTRACT', 3):
-            with self.assertRaises(ValueError):
-                self.accept(from_version='1', to_version=3)
-            self.accept(from_version='1', to_version=2)
-            self.accept(from_version='2', to_version=3)
+        result = self.command('evomneme_cli.py', 'accept-integration', '--from-version', '1',
+                              '--to-version', '2', '--verification', 'Fixture workflow verification attestation')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('pending integration transition 2;', result.stderr)
         data = json.loads(self.receipt.read_text(encoding='utf-8'))
-        self.assertEqual([entry['to_version'] for entry in data['integration_verifications']], [1, 2, 3])
+        self.assertEqual(data['integration_contract_version'], 2)
+        self.assertEqual(data['verified_schema_version'], 3)
+        self.assertEqual([(entry['from_version'], entry['to_version']) for entry in data['integration_verifications']],
+                         [('unversioned', 1), ('1', 2)])
         self.assertEqual(data['notes'], self.data['notes'])
+        self.assertEqual(self.database.read_bytes(), before)
+        self.assertIsNone(contract.diagnostic(start=self.project, bound=True))
+        accepted = self.receipt.read_bytes()
+        for options in ({'from_version': '1', 'to_version': 2}, {'from_version': '2', 'to_version': 1},
+                        {'from_version': '2', 'to_version': 3}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.accept(**options)
+            self.assertEqual(self.receipt.read_bytes(), accepted)
 
     def test_bound_success_chain_parse_runtime_error_first_stderr(self):
         for arguments, success in ((('nodes', 'root'), True),
@@ -214,12 +233,12 @@ class IntegrationContractTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue(result.stderr.startswith('EvoMneme integration contract:'), result.stderr)
         # Setup has its own --project target; abbreviated/repeated options must
-        # diagnose the actual project even when cwd's receipt is already current.
+        # diagnose the actual project instead of another current receipt.
         current = self.project / 'current'
         (current / '.evomneme').mkdir(parents=True)
         (current / '.git').mkdir()
         (current / connection.RECEIPT).write_text(json.dumps(dict(self.data,
-            project_root=str(current), integration_contract_version=1, verified_schema_version=3)), encoding='utf-8')
+            project_root=str(current), integration_contract_version=2, verified_schema_version=3)), encoding='utf-8')
         for options in (['--project', str(current), '--project', str(self.project)],
                         ['--project=' + str(current), '--pro=' + str(self.project)]):
             with self.subTest(options=options):
@@ -259,7 +278,7 @@ class IntegrationContractTests(unittest.TestCase):
             try:
                 result = executor.execute_sql(sql='SELECT 1')
                 self.assertTrue(result['ok'])
-                self.data.update(integration_contract_version=1, verified_schema_version=3)
+                self.data.update(integration_contract_version=2, verified_schema_version=3)
                 self.save()
                 executor.execute_sql(sql='SELECT 1')
             finally:

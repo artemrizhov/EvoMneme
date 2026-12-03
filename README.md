@@ -78,7 +78,7 @@ This query uses schema v3. The executor remains generic SQL transport; schema go
 
 ## Autonomy and limits
 
-The agent consults knowledge when useful, records meaningful discoveries and decisions during exploration/coding/review/debugging, and updates stale claims and dependents as sources change. Subagents can handle substantial maintenance when supported and beneficial. Retrieval failures and repeated discovery should lead to measured schema/query/instruction improvements. Nothing runs continuously after the agent's sessions end.
+During [workflow selection](references/integration.md#select-or-verify-the-workflow), the agent tests the current host and saves the applicable mode in the project's instructions. Existing connections without a choice go through the same selection. In direct mode the development agent retrieves and maintains knowledge itself. In assisted mode one memory companion follows the task, looks up related evidence and sends findings, including late arrivals. At step boundaries it suggests what may be worth keeping. The development agent decides what to record and makes the updates.
 
 The primary focus is software development across languages and frameworks; other project types may use the same mechanism. No external analyzer, service, agent framework, additional skill, or installed dependency beyond SQLite and its libraries is required. The optional Python executor does not load the skill by itself.
 

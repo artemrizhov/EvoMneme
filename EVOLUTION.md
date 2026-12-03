@@ -1,5 +1,19 @@
 # Operational evolution
 
+## 2026-12-03 — Select a memory workflow for each host environment
+
+Contract 2 adds an end-to-end capability check and a persistent choice in the
+host's effective project instructions, including for previously connected hosts
+without a choice. Direct and assisted sessions load separate workflow guides
+and share the same graph, evidence rules and development checkpoints. In
+assisted mode one companion searches alongside the development agent and
+suggests records. The development agent owns graph writes and accounts for
+late findings before closing. The transition retains schema 3 and existing
+host knowledge. In one desktop session a companion independently retrieved
+new parent events, checked a graph claim against its source and delivered a
+late finding after the step ended. The parent confirmed receipt through the
+last event before closing. Cost savings and retrieval quality remain unmeasured.
+
 ## 2026-11-09 — Separate operator settings from reusable website sources
 
 Move deployment-specific operator/contact and Google settings out of tracked
