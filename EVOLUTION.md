@@ -1,5 +1,15 @@
 # Operational evolution
 
+## 2026-12-04 — Keep memory retrieval off the parent's critical path
+
+The companion stays silent when a search returns nothing relevant. It sends
+useful findings, corrections and suggestions for the parent to record as they
+become available, even after a step ends. The parent proceeds with its work
+and replies to the user without polling, waiting or acknowledging delivery.
+Late findings can reach a finished parent when the host supports delivery on
+a later turn. The host workflow check now exercises quiet misses and independent
+completion, superseding the reporting and final check described below.
+
 ## 2026-12-03 — Give the memory companion its own graph-only role
 
 In a short README lookup, the companion repeated a search already completed

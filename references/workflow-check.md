@@ -34,38 +34,36 @@ testing would require changes to real host data or source.
    Keep both markers out of launch context, step messages and shared scratch
    items. Count inherited context as startup evidence and forwarded messages
    as messaging evidence only.
-3. Use ordinary START and END signals and the final drain. Supply parent thread
+3. Use ordinary START and END signals. Supply parent thread
    and event IDs through native context or terse operational metadata when
    needed. Keep the task text and explanatory packets out of the launch and
-   signals. Verify that the companion can return a finding during parent work,
-   that the parent can act on it at a useful checkpoint, and that the same
-   companion receives the next signal.
+   signals. Verify that the same companion receives further signals and sends
+   a useful finding or proposal to the parent as soon as it is ready. Observe
+   the parent continuing work independently through each step and sending its
+   final reply without waiting, polling for reports, or exchanging acknowledgments.
 4. Have the companion retrieve a relevant claim from the bound graph and
    return a reference the parent can reopen. Verify the graph read path, host
    identity, database, schema and scope. Have the parent inspect the source
    or confirm it already inspected it in an observed event. Verify that the
    companion uses parent evidence and keeps its work to history, graph reads
-   and reports, including on a graph miss. A graph miss must produce a reported
-   gap and stop that lookup. For a request to leave the database unchanged,
-   verify ordinary graph reads with normal automatic logging. If the user
-   explicitly forbids access-log entries, verify the companion observes that
-   restriction before its first read, without a file-search fallback.
-   Verify that the companion leaves task
-   work, source inspection, decisions and mutations to the parent and delegates
-   nothing.
-5. Exercise the end of the task with outstanding work. Have the parent signal
-   the last event to be reviewed after its primary work ends. Have the companion
-   deliver several distinct findings across the task, including one produced
-   during this final review. Verify that the parent can match the reviewed
-   boundary and complete list of findings and limitations to the reports it
-   received, recover any delivery gaps, and acknowledge the complete handoff
-   before closing the companion. The parent completes any needed reconciliation
-   before its final response. If completion relies on a later parent turn,
-   test the actual supported resumption path end to end, including retention,
-   delivery, acknowledgment and the parent's ability to reconcile. Keep the
-   task pending until verified delivery and reconciliation. Treat work after
-   session end as available only when the host actually supports and verifies
-   that behavior.
+   and reports. Exercise successful empty and irrelevant results. Confirm from
+   the verification record that the companion processed them and sent nothing,
+   including at step end or task completion. For a request to leave the database
+   unchanged, verify ordinary graph reads with normal automatic logging. If
+   access logging is forbidden, verify an already authorized and tested log-free
+   read, or a report of the block before any attempt if no such read is available,
+   without a file-search fallback. A failed configured integration also calls
+   for an explicit report. Verify that the companion leaves task work, source
+   inspection, decisions and mutations to the parent and delegates nothing.
+5. Exercise late results. Have a finding, proposal or correction become ready
+   after a step ends while the parent carries on with its own work. Verify
+   prompt native asynchronous delivery to the same parent and normal primary
+   completion without a final wait. If the host supports delivery on a later
+   turn or resumption of the same parent, record what the verifier observes
+   there. Post-close delivery is optional. Record actual limits and use the
+   host's existing delivery facilities. The verifier can inspect test records
+   afterward to establish timing, delivery and silence. The parent proceeds
+   without depending on that observation or the companion's output.
 
 Use assisted for a context only when that complete path works within its
 permissions. Tool discovery, documentation, a launch that inherits the initial

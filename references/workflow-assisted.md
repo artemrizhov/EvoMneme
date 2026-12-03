@@ -19,29 +19,28 @@ position in the first ordinary step signal.
 Signal the start and end of meaningful steps while doing the user's task.
 Short signals such as `START 1` and `END 1`, with the applicable history
 boundary when needed, suffice. The companion gets the task and changes of
-direction from that history. Continue working while it searches memory.
+direction from that history. Send these signals without waiting for readiness,
+a finding, or confirmation. The companion stays silent on empty searches.
+Continue to the next step as soon as your own work is ready.
 
 Use returned graph arguments or relationship pairs to expand a finding when
 useful. You own source inspection, implementation, tests, answering the user,
 and all graph writes. Verify consequential claims against the actual source.
 Decide which proposed records to save, defer or decline, and revisit deferred
 items when their condition is met. Apply the shared
-[development checkpoints](development.md). Acknowledge the finding IDs you
-received, including late arrivals. Reopen an earlier decision when warranted.
+[development checkpoints](development.md). Handle findings when they arrive,
+deduplicate by ID, and reopen an earlier decision when warranted.
 
 ## Finish or resume
 
-After the last step, signal the final event to review. Keep the task open,
-match the companion's reported boundary and finding IDs to the deliveries
-you actually received, and handle outstanding proposals and evidence gaps.
-If new substantive work follows, signal it and repeat the final check. Close
-the exchange after complete delivery and any necessary reconciliation, before
-the final reply on clients that cannot resume a finished parent task.
+Mark the last step in its end signal and reply as soon as the user's task is
+complete. Never poll or wait for the companion, including at the final reply.
+Silence requires no action. Leave the native delivery channel available for
+late findings where the host permits. Handle those on arrival or on the next
+active turn if the host queues them.
 
-After interruption, resume the same companion if possible. Resume from the
-last fully reviewed boundary for which all resulting findings and proposals
-were acknowledged. Replay later events and deduplicate by ID. If replacement
-is needed and the old companion has stopped, use the same launch instruction
-and supply only recovery metadata (parent handle, acknowledged boundary and
-IDs) in the resume signal. If the verified facility fails, report the last
-confirmed position and affected work under the shared integration failure rules.
+If the user's task resumes after interruption, reuse the same companion when
+possible. If it has stopped and needs replacement, use the same launch
+instruction and include available recovery metadata (parent handle, last
+known history position and received IDs) in the next step signal. Handle any
+actual failure under the shared integration failure rules.
