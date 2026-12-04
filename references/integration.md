@@ -71,6 +71,9 @@ read and follow the entire live <absolute-tool-path>/SKILL.md before working.
 Load it for supported subagents too. Keep knowledge in this host's local store.
 Use assisted in <verified environment and worktree context> when its tested
 agent capabilities and permissions apply to this task.
+After initialization and Assisted selection, the main agent starts or reuses
+one memory companion and sends START before the first task-specific operation,
+including file searches, even for a short read-only request. Continue without waiting.
 Use direct in <verified environment and worktree context for direct>.
 If no verified preference applies, the main agent follows the live skill's
 selection procedure and updates this rule.

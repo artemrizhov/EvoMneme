@@ -1,5 +1,12 @@
 # Operational evolution
 
+## 2026-12-04 — Start the companion before the first task action
+
+In a short read-only lookup, a parent loaded the assisted guide and began
+searching for files without launching its companion. Selecting assisted now
+calls for launch and the first step signal before ordinary work begins.
+The host check inspects that order in a fresh chat given an ordinary request.
+
 ## 2026-12-04 — Let the companion discover leads for the assisted parent
 
 The companion can investigate a weak analogy and follow its relationships until

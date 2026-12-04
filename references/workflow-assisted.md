@@ -2,25 +2,32 @@
 
 ## Start the companion
 
-Start one memory companion for this task using the host's verified model,
-reasoning effort and native subagent facility. Its entire launch message is
-a reference to the live skill and the companion's rules. Substitute the host's
-trusted skill path in this example:
+Once required initialization is complete and Assisted is selected, start one
+memory companion or reuse the one already active for this task. Use the host's
+verified model, reasoning effort and native subagent facility. A new companion's
+entire launch message is a reference to the live skill and its role guide.
+Substitute the host's trusted skill path in this example:
 
 > Use EvoMneme at `<live-skill>/SKILL.md` and its `references/memory-companion.md` rules.
 
-The companion reads that guide. As parent, use this page. Send no task brief,
-instructions, files to check, or context packet. Where native launch metadata
-does not identify the parent history, include its handle and starting event
-position in the first ordinary step signal.
+The companion reads that guide. As parent, use this page. Send `START`
+immediately after launch or reuse, before any task-specific operation,
+including the first file search. This order applies to short and read-only
+requests too. Put the actual parent chat ID in the first `START` whenever
+the environment exposes it, even when native metadata also identifies the
+chat. If the ID is unavailable, use a verified native binding to this chat's
+history. Include the starting event position when available, especially when
+the history interface needs it. Keep task briefs, files to check and context
+packets out of both messages.
+Proceed with the task without waiting.
 
 ## Work and receive findings
 
 Signal the start and end of meaningful steps while doing the user's task.
-Short signals such as `START 1` and `END 1`, with the applicable history
-boundary when needed, suffice. The companion gets the task and changes of
-direction from that history. Send these signals without waiting for readiness,
-a finding, or confirmation. The companion stays silent on empty searches.
+For later steps, short signals such as `START 2` and `END 2` suffice, with
+the applicable history boundary when needed. The companion gets the task and
+changes of direction from that history. Send these signals without waiting for
+readiness, a finding, or confirmation. The companion stays silent on empty searches.
 Continue to the next step as soon as your own work is ready.
 
 Do the task as usual. Until the companion sends a lead from EvoMneme, do not

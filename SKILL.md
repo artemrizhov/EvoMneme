@@ -45,7 +45,7 @@ stdout JSON and API result contracts remain unchanged. Read both streams.
 
 Read the effective host project instructions (in Codex, `AGENTS.md` and applicable overrides). Use the workflow selected for this environment, permission profile and current settings:
 
-- **Assisted** — the main agent reads [the parent's assisted workflow](references/workflow-assisted.md) when the host has verified and selected a task-lifetime memory companion. Only the main agent starts a companion. Other subagents follow their assigned roles.
+- **Assisted** — once selected, read [the parent's assisted workflow](references/workflow-assisted.md). Before the first task action, even a short read-only lookup, the main agent starts one companion, sends `START` and proceeds immediately. Other subagents follow only their assigned roles.
 - **Direct** — read [the direct workflow](references/workflow-direct.md) when the host has selected agent-led retrieval and maintenance.
 
 Load only the selected guide. If a choice is missing, ambiguous or no longer matches the current settings, including in an already-connected host, perform [workflow selection](references/integration.md#select-or-verify-the-workflow) now. Verify the available mode and update the effective project instructions so the next matching session can reuse it. A current contract stamp alone does not establish a workflow choice. Follow the [host integration contract](#host-integration-contract) for older receipts. The main agent or integrating agent owns selection and repairs; a subagent reports a missing or conflicting choice to its parent.

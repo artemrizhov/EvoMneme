@@ -9,7 +9,8 @@ another.
 
 ## Test the environment
 
-Use a small ordinary task in a fresh representative host session. Follow
+Use an ordinary short read-only request in a fresh representative host
+session. The request should make no mention of EvoMneme or subagents. Follow
 the [connection checks](integration.md#verify-actual-behavior) for live skill
 loading, including nested directories and supported subagents. If assisted is
 permitted and the host exposes the necessary facilities, exercise the sequence
@@ -17,26 +18,34 @@ below using synthetic markers and a safe read-only task. Keep tests scoped to th
 parent task's authorized history and graph binding. Use an isolated fixture if
 testing would require changes to real host data or source.
 
-1. Have the parent load the [assisted workflow](workflow-assisted.md) after the
-   common live skill. Launch one companion with only this message:
-   `Use EvoMneme (<absolute-tool-path>/SKILL.md) and its references/memory-companion.md rules.`
+1. Observe the parent load the [assisted workflow](workflow-assisted.md) after
+   the common live skill. Once required initialization is complete, verify the
+   order in the session history: one companion launch with only the references
+   to the skill and role guide, immediate `START` with the actual parent chat
+   ID even if native metadata also identifies the chat, then the first
+   task-specific operation, including any file search. When no ID is exposed,
+   verify the native binding to this parent's history. Check the starting
+   event position when available or needed. Verify the order from the events
+   and check that later steps reuse that companion.
    Verify that only the designated companion loads the [companion guide](memory-companion.md)
    alongside the common live skill. Check that the host binding and authorized
    transport can be verified from native context and the exact existing receipt.
-   Verify independent parent progress and reuse of the same companion across
-   steps. Test with the lightest model and reasoning effort adequate for graph
-   analysis within the host's preferences and policies.
-2. After launch, produce a fresh, recognizable event in the parent's primary
+   Test with the lightest model and reasoning effort adequate for graph analysis
+   within the host's preferences and policies.
+2. After `START`, produce a fresh, recognizable event in the parent's primary
    work history, such as a tool result with a synthetic marker. Have the
    companion retrieve that event through the host's actual incremental history
-   access. Repeat for a later event to confirm the companion can advance from
-   its last observation without repeatedly reading the entire conversation.
+   access. From the companion's actual reads, verify that it opened the
+   intended parent's history. Repeat for a later event to confirm the
+   companion can advance from its last observation without repeatedly reading
+   the entire conversation. Observe this independently of the parent, which
+   continues work without waiting for confirmation.
    Keep both markers out of launch context, step messages and shared scratch
    items. Count inherited context as startup evidence and forwarded messages
    as messaging evidence only.
-3. Use ordinary START and END signals. Supply parent thread
-   and event IDs through native context or terse operational metadata when
-   needed. Keep the task text and explanatory packets out of the launch and
+3. Use ordinary START and END signals. For later signals, supply event
+   positions through native context or terse operational metadata when needed.
+   Keep the task text and explanatory packets out of the launch and
    signals. Verify that the same companion receives further signals and sends
    a useful finding or proposal to the parent as soon as it is ready. Observe
    the parent continuing work independently through each step and sending its
@@ -93,9 +102,12 @@ the same results leaves a single rule in the same place.
 
 For each configured context state the observable environment, agent context
 and worktree conditions and its tested mode, [assisted](workflow-assisted.md)
-or [direct](workflow-direct.md). For an absent or unmatched rule, instruct the
-authorized agent to test the current context and update the preference. Keep
-the common live skill reference and let it select the guide for each role.
+or [direct](workflow-direct.md). For Assisted contexts, keep a short rule that
+the main agent starts or reuses one companion and sends `START` before the first
+task-specific operation, including file searches and short read-only work. For
+an absent or unmatched rule, instruct the authorized agent to test the current
+context and update the preference. Keep the common live skill reference and
+let it select the guide for each role.
 Existing loaders that read the live skill pick up its role routing through that
 reference. Verify the effective instruction and the
 resulting selection in a fresh session in each configured context, including a
