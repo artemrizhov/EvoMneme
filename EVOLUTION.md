@@ -3,8 +3,8 @@
 ## 2026-12-04 — Let late findings inform the final answer
 
 A finding sent after the user's final answer could sit unread until another
-turn. Ordinary steps still run independently. A companion now sends a tentative
-connection as soon as it notices one and follows up with evidence or corrections.
+turn. Ordinary steps still run independently. The companion explores ideas privately,
+then sends a stored fact, its node ID and its possible relevance as soon as it finds them.
 Before replying, the parent signals preliminary completion and waits. A fresh
 finding reopens the work. Once it is handled, the parent starts a new round.
 Only a quiet completion of the current round ends the task. This replaces the

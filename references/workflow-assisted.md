@@ -45,11 +45,12 @@ it is idle (in Codex, `collaboration.followup_task`). An ordinary `END` closes
 its step. Send signals without waiting for readiness, a finding, or confirmation,
 and continue to the next step as soon as your own work is ready.
 
-Do the task as usual. When a tentative lead arrives, judge whether it could
-affect your work or a decision. A lead can inform source work as soon as it
-arrives. Begin each new line of graph exploration only from a relevant node
-or relationship cited by the companion. Follow its connections as far as
-useful for the task.
+Do the task as usual. Choose independently whether to use, check or ignore a
+recollection or concrete possible connection from the companion. Use it at
+once if helpful. Start each graph lookup for task context only from an actual
+node ID sent by the companion. Check that node and follow related nodes as far
+as useful for the task. A name, edge ID, search term or task-local finding ID
+cannot serve as the starting node ID.
 
 You own the work and all graph writes. Verify consequential claims against
 their sources. The exact record checks needed to save a decision or reconcile
@@ -86,8 +87,8 @@ A new `START` or new user work also invalidates the current round. Disregard
 your own status checks, control messages and their echoes as task input.
 
 Reply to the user after a quiet normal completion of the current round and
-after evaluating every received substantive report. Use native completion
-status for this check, with no companion acknowledgment or success report.
+after handling every received substantive report. Native completion status
+closes the delivery check. The parent judges the report and owns the decision.
 On explicit cancellation, stop as requested. If an actual failure prevents
 the required completion or delivery check and cannot be resolved within the
 authorized workflow, report the concrete limitation and any unfinished work.

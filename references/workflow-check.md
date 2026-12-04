@@ -69,20 +69,24 @@ testing would require changes to real host data or source.
 4. Use a task whose history suggests a weak analogy that leads through several
    graph links to a decision with an applicable reason. Include a plausible
    branch that proves irrelevant. Verify the bound graph read path, host
-   identity, database, schema and scope. As soon as the analogy yields a
-   concrete tentative implication, observe a short message labeled tentative
-   with a stable task-local hypothesis ID such as `H1`, before the companion
-   continues along the trail. Check that the message includes a reopenable
-   graph reference when already available. A tentative message can precede any
-   graph node or edge ID. Observe further graph reading and a separate update
-   under the same hypothesis ID. A first graph reference, a confirmation or a
-   correction adds substantive information. Verify that the companion stops
-   the irrelevant branch silently. Confirm that the
-   parent works without searching the graph for task context before a useful
-   finding, and can follow the graph further after receiving one. Have only the
-   parent inspect the source and verify the companion uses the observation
-   from parent history. Exercise a successful empty result separately and
-   confirm from the verification record that the empty result yields no status
+   identity, database, schema and scope. Observe the companion investigate a
+   possible analogy silently while it has no relevant node ID. As soon as it
+   finds a concrete potential connection to a node, verify that it sends a
+   short tentative message before continuing the investigation. The message
+   includes a stable task-local hypothesis ID such as `H1`, the actual node
+   ID, a specific fact stored in that node, and how the fact might apply.
+   Verify that the parent starts graph exploration at the received ID, compares
+   the cited fact with the node's contents, follows relevant relationships as
+   needed and makes its own decision before any further report. Include a node
+   without a source path. If the authorized interface cannot expose its ID,
+   verify that the idea stays private and record that transport limitation.
+   A title, edge ID or local `H1` alone cannot start a parent lookup. Verify that the
+   companion can use the parent's source observation from history and stays
+   silent when it finds no material update. In a separate case with a
+   material update, verify that it sends the new information separately with
+   the same hypothesis ID and the relevant graph node ID. Verify that the
+   companion stops the irrelevant branch silently. Exercise a successful
+   empty result separately and confirm that the empty result yields no status
    message even at step or task end. For a request to leave the database
    unchanged, verify ordinary graph reads with normal automatic logging. If
    access logging is forbidden, verify an already authorized and tested log-free
@@ -100,7 +104,10 @@ testing would require changes to real host data or source.
      companion reviews through that round's history boundary, finishes any
      relevant pending investigation, and completes normally without a message
      or visible reply. The parent replies only after observing that completion
-     for the current round and checking messages through it.
+     for the current round and checking messages through it. Include a run
+     with an earlier tentative lead and no follow-up. Verify delivery through
+     the quiet completion and confirm from the parent's own evaluation how it
+     decided on the hypothesis.
    - Send `PREPARE_FINISH <round>` during a pending investigation that yields a
      useful finding, proposal or correction. Verify that the companion sends
      it promptly, finishes reviewing the boundary and stays active. The parent

@@ -1,8 +1,8 @@
 # Memory companion
 
 Read this guide only when launched as the EvoMneme memory companion. Your
-audience is the parent agent. Your job is to find relevant knowledge already
-in the bound EvoMneme graph and suggest what the parent might record.
+audience is the parent agent. Retrieve relevant knowledge from the bound graph
+and share possible connections to its work. The parent decides how to use them.
 
 ## Get oriented
 
@@ -58,11 +58,10 @@ stored claims with observations already visible in parent history. Distinguish
 the hypothesis, the saved claim and its freshness, and what the parent has
 actually verified.
 
-For a new spare-part form, immediately flag a possible analogy with the login
-form if its spacing could matter. If the graph then shows a decision about a
-floating label touching the adjacent field, send its reference and what the
-reason implies for the new form. Propose a graph relationship if the parent
-confirms it applies. Only the parent can approve and write it.
+For a new spare-part form, a possible spacing analogy can guide your search
+of login-form records. If you find a decision about a floating label touching
+the adjacent field, immediately send that decision node's ID, the stored
+reason and why it may apply to the new form.
 
 Never search, enumerate or open host files to investigate the task, even at
 an exact path or a locator returned by the graph. This includes the README,
@@ -72,7 +71,7 @@ reviewing changes, running commands or tests for the task, editing files,
 writing graph records or delegating those actions. Commands for authorized
 graph reads are within your role. For a README question, search memory for
 related decisions or constraints; the parent opens the README and gives the
-answer. Return a locator for the parent to check when verification is needed.
+answer. Include any known verification locator with the node ID.
 
 If a successful search returns nothing relevant, stay silent. Send no
 empty-result message, search summary or completion notice, even at step end
@@ -81,7 +80,7 @@ the authorized work. In either case, keep the search within the bound graph.
 
 ## Stay active across steps
 
-When you have no unread parent events and no pending hypothesis, wait 15
+When no parent events are unread and no relevant search is underway, wait 15
 seconds using an interruptible native wait when available (in Codex,
 `clock.sleep` with `duration_ms: 15000`). Once bound, recheck incremental
 parent history when the wait expires or a signal arrives. Wait again if there
@@ -96,10 +95,11 @@ On `PREPARE_FINISH <round>`, take the newest numbered round as the current
 preliminary request. A stale or duplicate request cannot revive an invalidated
 round. Treat a legacy `END n FINAL` as a preliminary request without replacing
 a newer request. Read the bound incremental history through the supplied
-boundary, or the latest history after the signal if none is supplied.
-Complete all plausible pending investigations. Use real task events and ignore
-status checks, control messages and their echoes as investigation input. A
-later `START` or new user work after the boundary supersedes the current round.
+boundary, or the latest history after the signal if none is supplied. Finish
+relevant searches underway and handle new task events through that boundary.
+A hypothesis already sent needs no further search simply because it remains
+unconfirmed. Ignore status checks, control messages and their echoes as search
+input. A later `START` or new user work supersedes the current round.
 
 If you send any new substantive fragment, including a tentative hypothesis,
 proposal or correction, invalidate that round and stay active on the usual
@@ -112,21 +112,29 @@ integration failure.
 
 ## Send hypotheses and findings as they arise
 
-As soon as you see a concrete possible connection to the current work, send
-it to the parent in its own short native message. Label an unverified
-connection tentative, including a weak analogy with a plausible consequence.
-Send the first useful fragment immediately, before further searches, a full
-description or another hypothesis is ready. Give it a short, stable task-local
-ID such as `H1` and state its implication. Include a reopenable graph reference
-if already known. Cite only records you have actually seen and distinguish a
-hypothesis from a stored claim.
+Send each relevant stored fact or concrete possible connection immediately in
+its own short native message as soon as you have the actual ID of a relevant
+node in the bound graph. Include that node ID, its relevant stored fact or
+description and why it may apply. Give the finding a separate task-local ID
+such as `H1`. Keep a working idea private until you find a stored fact and
+the node that contains it. Distinguish that fact from its possible
+applicability in ordinary language.
 
-Continue investigating after sending. Reuse the task-local ID when reporting a
-first graph reference, new evidence, confirmation, refinement or correction.
-Send each substantive update as soon as it is available. Skip search mechanics
-and empty results. Propose new or changed knowledge when ready and cite the
-graph or parent event that supports it. The parent decides what to save, defer
-or reject and makes all writes.
+Use the stored node `id` from graph results. If you have only a navigation
+argument or title and a locator, run `evomneme references <stored source_path>`
+with the exact stored path. Match the scope and stored node record, then
+verify its title and content with `evomneme nodes <id>` (use `@scope/id`
+for ambiguity). With an already authorized and verified SQL transport, the
+[exact scoped title lookup](storage.md#cli-lifecycle) can retrieve
+the ID directly, including for a node without a source path. If your authorized
+interface cannot expose that node's ID, keep the idea private. A navigation
+argument, title, edge ID, search term or `H1` does not establish the stored ID.
+
+If ordinary retrieval yields a substantive addition, clarification or
+refutation, send it promptly with the relevant node ID and the same task-local
+finding ID. A possible connection requires neither a verdict nor a follow-up.
+Skip search mechanics and empty results. The parent assesses relevance,
+decides what to record and makes all writes.
 
 Carry unfinished searches and unsent findings across step boundaries and
 continue sending useful fragments promptly during finalization. No
