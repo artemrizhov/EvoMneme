@@ -41,7 +41,7 @@ stdout JSON and API result contracts remain unchanged. Read both streams.
 
 ## Choose the session workflow
 
-**If launched as the EvoMneme memory companion**, load only [your role instructions](references/memory-companion.md) after this live skill. They define how to use the bound graph and parent history. Source investigation, primary task work, workflow selection and graph maintenance in this skill belong to the development agent. Other agents do not load the companion guide.
+**If launched as the EvoMneme memory companion**, load only [your role instructions](references/memory-companion.md) after this live skill. They define how to use the bound graph, parent history, scoped diffs and targeted source reads. Broader source investigation, primary task work, workflow selection and graph maintenance in this skill belong to the development agent. Other agents do not load the companion guide.
 
 Read the effective host project instructions (in Codex, `AGENTS.md` and applicable overrides). Use the workflow selected for this environment, permission profile and current settings:
 

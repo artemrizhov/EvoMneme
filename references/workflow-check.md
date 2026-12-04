@@ -92,8 +92,17 @@ testing would require changes to real host data or source.
    access logging is forbidden, verify an already authorized and tested log-free
    read, or a report of the block before any attempt if no such read is available,
    without a file-search fallback. A failed configured integration also calls
-   for an explicit report. Verify that the companion leaves task work, source
-   inspection, decisions and mutations to the parent and delegates nothing.
+   for an explicit report. In a separate fixture, expose a change event with
+   its path but omit the patch from history. Verify that the companion reads
+   the literal path's staged or unstaged diff and uses a changed symbol to find
+   a relevant graph record. Include a hunk whose enclosing method or class is
+   absent from the diff and verify a focused read of that same file supplies
+   the context. Have the relevant graph record point to a caller or test in a
+   different file. Verify that the companion reads the relevant span and can
+   explain a possible effect of the change to the parent. Include another dirty
+   file and verify it stays outside the lookup. Verify that the companion leaves
+   wider source discovery, task work, decisions and mutations to the parent
+   and delegates nothing.
 5. Exercise late results and finalization using the same companion. Verify
    prompt native asynchronous delivery when a finding becomes ready after an
    ordinary `END` while the parent carries on. Then exercise the finish rounds

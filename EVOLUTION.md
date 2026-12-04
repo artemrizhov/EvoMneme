@@ -1,5 +1,15 @@
 # Operational evolution
 
+## 2026-12-04 — Use changed-file context in companion retrieval
+
+An edit event may expose the file path while omitting the patch and enclosing
+symbol. The companion can read the identified file's scoped Git diff and the
+small source span needed to identify its method or class. A concrete lead can
+justify reading a related caller or test. The companion can use these reads to
+find stored dependencies and report effects of the code change during the task.
+The workflow check covers a missing patch, an enclosing symbol absent from the
+hunk, a related caller or test, and an unrelated dirty file.
+
 ## 2026-12-04 — Let late findings inform the final answer
 
 A finding sent after the user's final answer could sit unread until another

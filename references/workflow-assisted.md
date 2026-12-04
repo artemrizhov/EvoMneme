@@ -52,6 +52,13 @@ node ID sent by the companion. Check that node and follow related nodes as far
 as useful for the task. A name, edge ID, search term or task-local finding ID
 cannot serve as the starting node ID.
 
+An edit event in the parent history can guide the companion to a scoped diff
+and a small source excerpt to identify the enclosing symbol. A concrete lead
+can also justify reading a related caller, implementation or test. Keep the
+edit event's path and location available in history when the tool exposes them.
+The companion uses code context to search the graph and report possible effects
+of the change. The parent remains responsible for verifying consequential claims.
+
 You own the work and all graph writes. Verify consequential claims against
 their sources. The exact record checks needed to save a decision or reconcile
 a changed locator are maintenance. Keep those checks scoped to that operation.
