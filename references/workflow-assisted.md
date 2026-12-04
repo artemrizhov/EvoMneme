@@ -52,6 +52,9 @@ node ID sent by the companion. Check that node and follow related nodes as far
 as useful for the task. A name, edge ID, search term or task-local finding ID
 cannot serve as the starting node ID.
 
+Commands in the parent history can guide the companion's graph search through
+their literal terms and through the purpose suggested by their operation and
+arguments. This applies to search commands and other development commands.
 An edit event in the parent history can guide the companion to a scoped diff
 and a small source excerpt to identify the enclosing symbol. A concrete lead
 can also justify reading a related caller, implementation or test. Keep the

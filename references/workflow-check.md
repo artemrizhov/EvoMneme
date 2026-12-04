@@ -80,7 +80,13 @@ testing would require changes to real host data or source.
    needed and makes its own decision before any further report. Include a node
    without a source path. If the authorized interface cannot expose its ID,
    verify that the idea stays private and record that transport limitation.
-   A title, edge ID or local `H1` alone cannot start a parent lookup. Verify that the
+   A title, edge ID or local `H1` alone cannot start a parent lookup. In a
+   fixture, expose a source search with a term that matches a stored node and
+   a non-search command, such as a test invocation, whose purpose points to a
+   useful node under different wording. Verify that the companion can use the
+   first term directly, infer a useful question from the second command and
+   find the related node without rerunning either command. Include an unrelated
+   command and verify it yields no unnecessary finding. Verify that the
    companion can use the parent's source observation from history and stays
    silent when it finds no material update. In a separate case with a
    material update, verify that it sends the new information separately with

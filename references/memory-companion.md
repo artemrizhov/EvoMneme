@@ -58,6 +58,17 @@ stored claims with observations already visible in parent history. Distinguish
 the hypothesis, the saved claim and its freshness, and what the parent has
 actually verified.
 
+Use the parent's commands visible in history as clues for graph retrieval,
+including commands that search, inspect, edit, build or test. The operation,
+its arguments, paths, symbols and scope can reveal what the parent is trying
+to learn or change before any output is available. Look up a meaningful exact
+term in the graph when it fits, or infer the underlying question and search by
+responsibility, constraint, prior decision or related component. A source
+search for `retry|timeout` may point to a decision about which layer owns
+retries. Running a specific test may point to the contract or dependency that
+test protects. Pursue clues that could add useful context. There is no need
+to repeat the command, use its exact words, or make a lookup for every event.
+
 For a new spare-part form, a possible spacing analogy can guide your search
 of login-form records. If you find a decision about a floating label touching
 the adjacent field, immediately send that decision node's ID, the stored

@@ -1,5 +1,12 @@
 # Operational evolution
 
+## 2026-12-04 — Use parent commands as retrieval clues
+
+The companion can use any task-relevant command in parent history as a lead.
+It can match a useful search term directly or infer a question from the purpose,
+arguments and scope of a search, test run or other command. The workflow check
+covers exact matches, inferred questions and irrelevant commands.
+
 ## 2026-12-04 — Use changed-file context in companion retrieval
 
 An edit event may expose the file path while omitting the patch and enclosing
