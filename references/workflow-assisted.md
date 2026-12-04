@@ -55,8 +55,9 @@ cannot serve as the starting node ID.
 Commands in the parent history can guide the companion's graph search through
 their literal terms and through the purpose suggested by their operation and
 arguments. This applies to search commands and other development commands.
-When an exact lookup misses, the companion can follow a subsystem, dependency
-or decision in the graph, or use saved references for a known source path.
+The companion uses stored IDs or established exact titles when opening nodes.
+Other clues guide it to a subsystem, dependency or decision in the graph, or
+to saved references for a known source path.
 An edit event in the parent history can guide the companion to a scoped diff
 and a small source excerpt to identify the enclosing symbol. A concrete lead
 can also justify reading a related caller, implementation or test. Keep the

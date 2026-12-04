@@ -1,5 +1,13 @@
 # Operational evolution
 
+## 2026-12-04 — Require known selectors for opening graph nodes
+
+Generic infrastructure keywords and a documentation basename were passed to
+the exact node lookup. The companion now opens cards and follows their links
+using known IDs or established exact titles. Keywords guide graph navigation,
+and an exact file path leads to saved references. The workflow check covers
+these choices before the first lookup.
+
 ## 2026-12-04 — Change graph entry after an exact lookup misses
 
 The companion tried a sequence of generic words as exact node names and found

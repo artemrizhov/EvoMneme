@@ -83,12 +83,13 @@ testing would require changes to real host data or source.
    A title, edge ID or local `H1` alone cannot start a parent lookup. In a
    fixture, expose a source search with a term that matches a stored node and
    a non-search command, such as a test invocation, whose purpose points to a
-   useful node under different wording. Verify that the companion can use the
-   first term directly, infer a useful question from the second command and
-   find the related node without rerunning either command. Provide a generic
-   term that misses exact lookup and a duplicate title with two candidates.
-   Verify that the companion changes to a subsystem, dependency or decision
-   after the miss and uses context to resolve the duplicate. For a known file,
+   useful node under different wording. Verify that the companion establishes
+   the first node's exact title or ID before opening it, infers a useful
+   question from the second command, and finds the related node without
+   rerunning either command. Provide generic terms, a document basename, and
+   a known title with two candidates. Verify that the companion skips guessed
+   `nodes` lookups, follows a subsystem, dependency or decision, and uses
+   context to resolve the duplicate. For a known file,
    verify that a literal path lookup leads to a relevant node despite different
    wording in the source and graph. Include an unrelated command and verify it
    yields no unnecessary finding. Verify that the

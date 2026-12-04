@@ -61,9 +61,9 @@ actually verified.
 Use the parent's commands visible in history as clues for graph retrieval,
 including commands that search, inspect, edit, build or test. The operation,
 its arguments, paths, symbols and scope can reveal what the parent is trying
-to learn or change before any output is available. Look up a meaningful exact
-term in the graph when it fits, or infer the underlying question and search by
-responsibility, constraint, prior decision or related component. A source
+to learn or change before any output is available. Use those clues to find
+candidates or infer the underlying question and follow a responsibility,
+constraint, prior decision or related component. A source
 search for `retry|timeout` may point to a decision about which layer owns
 retries. Running a specific test may point to the contract or dependency that
 test protects. Pursue clues that could add useful context. There is no need
@@ -71,8 +71,14 @@ to repeat the command, use its exact words, or make a lookup for every event.
 
 Choose a graph entry from the evidence you have:
 
-- **Known node.** Use `evomneme nodes NAME` when you have a stored ID or a
-  likely exact title. If the title is ambiguous, use the task's subsystem or
+- **Known node.** `evomneme nodes` opens an existing card by its stored ID or
+  by an exact stored title you already obtained from the graph or a verified
+  handoff. `evomneme links` follows a known card using the same selectors.
+  The reserved `root` alias is available for project orientation.
+  Never pass a keyword, partial title, filename, or guessed name as a node
+  selector. For example, `VPS` and `Docker` can guide you toward a deployment
+  branch. A documentation basename can guide you to a known path for
+  `references`. If a known title is ambiguous, use the task's subsystem or
   source path to choose among the qualified alternatives returned by the CLI.
 - **Known file.** Use `evomneme references PATH` with the exact repository-
   relative source path to find saved nodes, edges and evidence for the file.
@@ -86,9 +92,8 @@ Choose a graph entry from the evidence you have:
   plausible branch from its descriptions, and follow incoming and outgoing
   relationships to implementation and decisions. A bounded responsibility
   catalog is another entry point when the host has an authorized query route.
-  After a miss on a generic word, change the entry point instead of trying
-  more guessed exact titles. Treat an unmatched path or title as a retrieval
-  limit, even when the underlying code is present.
+  If a known selector unexpectedly misses, check the scope or switch to
+  another entry point. Treat an unmatched path or title as a retrieval limit.
 
 For a new spare-part form, a possible spacing analogy can guide your search
 of login-form records. If you find a decision about a floating label touching
