@@ -1,6 +1,6 @@
 # Task retrieval and context handoff
 
-Use in an authorized host, including authorized self-hosting with the same identity and storage isolation requirements. The goal is enough verified context to make a change safely. Ordinary graph exploration uses the [name-based navigation CLI](navigation.md): `nodes root` → `links root` → selected `nodes`/`links` → source evidence. The real root supplies project context and cards show exact link counts without expanding neighbors. A known method or small local task can use direct source inspection. The SQL recipes below remain an advanced or deliberately chosen SQL route and document the underlying v3 graph; they are not necessary for ordinary CLI navigation and must not silently bypass a failed configured integration.
+Use in an authorized host, including authorized self-hosting with the same identity and storage isolation requirements. The [selected workflow](../SKILL.md#choose-the-session-workflow) determines where [graph navigation](navigation.md) begins. The root and catalog procedures below are for agents initiating discovery. An assisted parent may enter at a relevant lead supplied by its companion and follow that lead's relationships to any useful depth. The SQL recipes below document the underlying v3 graph for a deliberately chosen SQL route. Never silently bypass a failed configured integration.
 
 ## Establish context once
 

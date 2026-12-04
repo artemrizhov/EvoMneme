@@ -23,9 +23,17 @@ direction from that history. Send these signals without waiting for readiness,
 a finding, or confirmation. The companion stays silent on empty searches.
 Continue to the next step as soon as your own work is ready.
 
-Use returned graph arguments or relationship pairs to expand a finding when
-useful. You own source inspection, implementation, tests, answering the user,
-and all graph writes. Verify consequential claims against the actual source.
+Do the task as usual. Until the companion sends a lead from EvoMneme, do not
+search the graph for task context, even for an unfamiliar task. When a lead
+arrives, judge from its summary whether it could affect your work or a decision.
+You may use the summary alone or open the cited node or relationship and follow
+its connections as many hops as you find useful. A lead that does not apply
+needs no lookup. Each new line of graph exploration must trace back to a
+relevant companion finding.
+
+You own the work and all graph writes. Verify consequential claims against
+their sources. The exact record checks needed to save a decision or reconcile
+a changed locator are maintenance. Keep those checks scoped to that operation.
 Decide which proposed records to save, defer or decline, and revisit deferred
 items when their condition is met. Apply the shared
 [development checkpoints](development.md). Handle findings when they arrive,

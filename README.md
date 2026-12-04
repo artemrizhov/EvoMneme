@@ -78,7 +78,9 @@ This query uses schema v3. The executor remains generic SQL transport; schema go
 
 ## Autonomy and limits
 
-During [workflow selection](references/integration.md#select-or-verify-the-workflow), the agent tests the current host and saves the applicable mode in the project's instructions. Existing connections without a choice go through the same selection. In direct mode the development agent retrieves and maintains knowledge itself. In assisted mode the parent starts one companion with a pointer to its EvoMneme role guide. The companion follows the task history, searches only the bound graph and sends useful findings and suggestions as they become available, including late arrivals. Empty searches are silent. The parent checks project files, does the user's work and decides what to record. It never waits for the companion to continue or reply to the user.
+During [workflow selection](references/integration.md#select-or-verify-the-workflow), the agent tests the current host and saves the applicable mode in the project's instructions. Existing connections without a choice go through the same selection. In direct mode the development agent retrieves and maintains knowledge itself.
+
+In assisted mode the parent starts one companion with a pointer to its EvoMneme role guide. The companion follows the task history and explores the bound graph, including analogies that might reveal a reusable decision. It sends useful findings with references as they become available. Empty searches are silent. The parent does its usual work and only explores EvoMneme from a companion finding it considers useful. It can follow that finding's connections to any depth and decides what to record. It continues and replies to the user without waiting for the companion.
 
 The primary focus is software development across languages and frameworks; other project types may use the same mechanism. No external analyzer, service, agent framework, additional skill, or installed dependency beyond SQLite and its libraries is required. The optional Python executor does not load the skill by itself.
 

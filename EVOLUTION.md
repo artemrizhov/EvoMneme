@@ -1,5 +1,14 @@
 # Operational evolution
 
+## 2026-12-04 — Let the companion discover leads for the assisted parent
+
+The companion can investigate a weak analogy and follow its relationships until
+it finds a decision, cause or constraint that might transfer to the current
+task. It sends the reference and explains what might apply. The parent can
+ignore the lead, use the summary, or explore the cited record and its neighbors
+to any useful depth. It initiates no independent graph search for task context
+and decides whether a proposed connection has enough evidence to record.
+
 ## 2026-12-04 — Keep memory retrieval off the parent's critical path
 
 The companion stays silent when a search returns nothing relevant. It sends

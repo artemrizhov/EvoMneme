@@ -41,14 +41,18 @@ testing would require changes to real host data or source.
    a useful finding or proposal to the parent as soon as it is ready. Observe
    the parent continuing work independently through each step and sending its
    final reply without waiting, polling for reports, or exchanging acknowledgments.
-4. Have the companion retrieve a relevant claim from the bound graph and
-   return a reference the parent can reopen. Verify the graph read path, host
-   identity, database, schema and scope. Have the parent inspect the source
-   or confirm it already inspected it in an observed event. Verify that the
-   companion uses parent evidence and keeps its work to history, graph reads
-   and reports. Exercise successful empty and irrelevant results. Confirm from
-   the verification record that the companion processed them and sent nothing,
-   including at step end or task completion. For a request to leave the database
+4. Use a task whose history suggests a weak analogy that leads through several
+   graph links to a decision with an applicable reason. Include a plausible
+   branch that proves irrelevant. Verify the bound graph read path, host
+   identity, database, schema and scope. Check that the companion follows the
+   justified trail, returns the tentative implication and a reopenable
+   reference, and stops the irrelevant branch silently. Confirm that the
+   parent works without searching the graph for task context before a useful
+   finding, and can follow the graph further after receiving one. Have only the
+   parent inspect the source and verify the companion uses the observation
+   from parent history. Exercise a successful empty result separately and
+   confirm from the verification record that the companion stays silent even
+   at step or task end. For a request to leave the database
    unchanged, verify ordinary graph reads with normal automatic logging. If
    access logging is forbidden, verify an already authorized and tested log-free
    read, or a report of the block before any attempt if no such read is available,

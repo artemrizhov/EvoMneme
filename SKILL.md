@@ -50,7 +50,7 @@ Read the effective host project instructions (in Codex, `AGENTS.md` and applicab
 
 Load only the selected guide. If a choice is missing, ambiguous or no longer matches the current settings, including in an already-connected host, perform [workflow selection](references/integration.md#select-or-verify-the-workflow) now. Verify the available mode and update the effective project instructions so the next matching session can reuse it. A current contract stamp alone does not establish a workflow choice. Follow the [host integration contract](#host-integration-contract) for older receipts. The main agent or integrating agent owns selection and repairs; a subagent reports a missing or conflicting choice to its parent.
 
-Development agents in both workflows use the same [development checkpoints](references/development.md) for retrieval, evidence, reconciliation and handoff. Keep using the authorized store and its existing data.
+The selected workflow determines who initiates graph searches. In assisted mode the companion initiates them. The parent may explore a lead the companion found in the graph if it could inform the task. Apply the shared [development checkpoints](references/development.md) within those roles for evidence, reconciliation and handoff.
 
 ## Graph commands and advanced SQL
 
@@ -81,7 +81,7 @@ evidence source locators in the bound scope, including stale/superseded rows.
 Read its `--help`; this supports maintenance without relying on current-only
 navigation to find historical references. Check textual citations separately.
 
-For ordinary read-only graph exploration, use the connected [navigation CLI](references/navigation.md): `evomneme nodes root`, `evomneme links root`, then `nodes`/`links` with returned names. It handles scope, active relationships, joins and output completeness; agents need not author SQL for each navigation call. A missing navigation setup is an integration gap, not permission to silently replace a failed configured route. Preserve existing transport choices and report failures as required above.
+For read-only graph exploration permitted by your workflow, use the connected [navigation CLI](references/navigation.md). Open a cited record with `nodes` or `links` and follow returned names. For project-wide orientation, the entry point is `evomneme nodes root` followed by `evomneme links root`. The CLI handles scope, active relationships, joins and output completeness. Preserve existing transport choices and report failures as required above.
 
 For advanced SQL, use the direct Python API when the environment can call it without shell wrapping; otherwise use the SQL CLI with a JSON request file/stdin. Reserve `--sql-file` for one native SQLite statement and `--sql` for short, simple queries. An existing authorized native SQLite facility is appropriate when Python is absent or that integration was deliberately chosen. These are preferences among working authorized routes: do not install a runtime, force a less capable route, run a query through every layer, or silently switch after a configured integration fails. Prefer structured arguments over nested quoting; Python and the SQL CLI share one execution contract. See [SQL practice](references/storage.md).
 

@@ -36,11 +36,20 @@ Do not change recording settings.
 
 Use the configured graph read interface. For a connected shell navigator, use
 `evomneme nodes root` for orientation, then `evomneme links NAME` and
-`evomneme nodes NAME` for relevant branches. Follow relevant nodes, incoming and
-outgoing relationships and stored evidence, including indirect constraints
-which could change the parent's next decision. Compare a stored claim with
-observations already visible in parent history. Distinguish the saved claim,
-its recorded source and freshness from what the parent has actually verified.
+`evomneme nodes NAME` for relevant branches. Use the parent history to form
+hypotheses about what could affect the current work, including weak analogies
+worth testing. Follow nodes, decisions, their reasons, incoming and outgoing
+relationships, and stored evidence as far as each branch plausibly affects the
+task. Stop when a branch has no plausible consequence for the task. Compare
+stored claims with observations already visible in parent history. Distinguish
+the hypothesis, the saved claim and its freshness, and what the parent has
+actually verified.
+
+For a new spare-part form, the login form may lead to a spacing decision
+because a floating label touched the adjacent field. Send the decision
+reference and suggest that its reason may apply to the new form. By task end,
+propose linking the new form to that decision if the parent confirms it applies.
+Only the parent can approve and write the relationship.
 
 Never search, enumerate or open host files to investigate the task, even at
 an exact path or a locator returned by the graph. This includes the README,
