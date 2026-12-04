@@ -89,6 +89,17 @@ testing would require changes to real host data or source.
    host's existing delivery facilities. The verifier can inspect test records
    afterward to establish timing, delivery and silence. The parent proceeds
    without depending on that observation or the companion's output.
+6. In a separate run, give the companion no confirmed parent chat ID and send
+   the first `START` without it. Put a synthetic marker in the earliest unseen
+   stretch of parent history. Observe one prompt request for the actual ID
+   on the existing native channel and a metadata-only `PARENT <actual ID>`
+   reply that wakes the same companion if idle. Verify that the companion
+   reads the intended parent's history from the original start position when
+   available and retrieves that marker, without looking for other chats or
+   reading history before binding. Observe the parent continuing without a wait
+   or acknowledgment. Where supported, delay the reply until after an ordinary
+   `END` or `END n FINAL` and verify that the companion still catches up to the
+   applicable history boundary.
 
 Use assisted for a context only when that complete path works within its
 permissions. Tool discovery, documentation, a launch that inherits the initial

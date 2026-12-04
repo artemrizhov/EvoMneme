@@ -10,10 +10,10 @@ early completion notice while continuing its own work.
 
 ## 2026-12-04 — Start the companion before the first task action
 
-In a short read-only lookup, a parent loaded the assisted guide and began
-searching for files without launching its companion. Selecting assisted now
-calls for launch and the first step signal before ordinary work begins.
-The host check inspects that order in a fresh chat given an ordinary request.
+Parents skipped startup during read-only work, once because graph reads log activity.
+The parent guide now covers discussion and explicit opt-outs. The host checks for
+launch and the first `START` before file search. If the parent chat ID is missing,
+the same companion asks its parent for it and picks up the original step.
 
 ## 2026-12-04 — Let the companion discover leads for the assisted parent
 

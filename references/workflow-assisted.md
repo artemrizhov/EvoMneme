@@ -3,23 +3,36 @@
 ## Start the companion
 
 Once required initialization is complete and Assisted is selected, start one
-memory companion or reuse the one already active for this task. Use the host's
-verified model, reasoning effort and native subagent facility. A new companion's
-entire launch message is a reference to the live skill and its role guide.
-Substitute the host's trusted skill path in this example:
+memory companion or reuse the one already active for this task. Follow this
+startup sequence even for “let’s just discuss this” or “inspect without making
+changes.” EvoMneme normally logs graph reads while leaving stored knowledge
+unchanged. Honor any explicit ban on companions or EvoMneme access. If the user
+forbids logging reads, use the companion only with an already authorized and
+verified way to read without logging.
+
+Use the host's verified model, reasoning effort and native subagent facility.
+A new companion's entire launch message is a reference to the live skill and
+its role guide. Substitute the host's trusted skill path in this example:
 
 > Use EvoMneme at `<live-skill>/SKILL.md` and its `references/memory-companion.md` rules.
 
 The companion reads that guide. As parent, use this page. Send `START`
 immediately after launch or reuse, before any task-specific operation,
 including the first file search. This order applies to short and read-only
-requests too. Put the actual parent chat ID in the first `START` whenever
-the environment exposes it, even when native metadata also identifies the
-chat. If the ID is unavailable, use a verified native binding to this chat's
+requests too. Put the actual parent chat ID in the first signal. In Codex,
+obtain it from native metadata or read `CODEX_THREAD_ID` in the parent shell
+during initialization. Send `START 1 | parent <actual ID>` with that value.
+If the host exposes no ID, use a verified native binding to this chat's
 history. Include the starting event position when available, especially when
 the history interface needs it. Keep task briefs, files to check and context
 packets out of both messages.
 Proceed with the task without waiting.
+
+If the companion asks for a missing parent ID, send `PARENT <actual ID>` to
+that same companion through the wake-capable channel used for step signals.
+If the host exposes no ID, identify the verified native history binding or
+report that neither is available. The reply supplies the missing metadata for
+the original step. Continue working without waiting for acknowledgment.
 
 ## Work and receive findings
 

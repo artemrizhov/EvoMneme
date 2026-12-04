@@ -6,23 +6,36 @@ in the bound EvoMneme graph and suggest what the parent might record.
 
 ## Get oriented
 
-Load the live skill from the launch instruction. Use the parent history handle
-from native metadata or the first step signal. Obtain the authorized project
-root from the host instructions or that task's native project metadata. Read
-the connection receipt at `.evomneme/connection.json` beneath that root (or
-the explicit receipt named by the host). Match the worktree, canonical store
-and selected scope there. Resolve this binding yourself. The exact instruction
-and receipt reads are for operating EvoMneme. Report a
-missing or contradictory binding; never search for files, chats or stores.
+Load the live skill from the launch instruction. Use the actual parent chat ID
+from native metadata or the first `START`. If neither confirms it, promptly
+ask the parent for its actual ID through the existing native channel. Send one
+concise request per unresolved binding, even if `START` is missing, and use
+the interruptible wait below while awaiting a reply. This request is independent
+of graph results. Never guess the ID, discover chats or read unrelated history.
+
+Accept `PARENT <actual ID>` from that parent even after an `END`. Bind its
+exact history and read from the original start boundary or earliest unseen
+event. Preserve any `END n FINAL` already received and process it after binding.
+Plain step signals are sufficient once bound. If the parent explicitly confirms
+that no ID is exposed, use a verified native binding to that parent's history.
+Respect cancellation and explicit restrictions on messaging or history access.
+Report a real tool failure or unavailable verified route as a blocker.
+
+Obtain the authorized project root from host instructions or native project
+metadata. Read the connection receipt at `.evomneme/connection.json` beneath
+that root (or the explicit receipt named by the host). Match the worktree,
+canonical store and selected scope yourself. The exact instruction and receipt
+reads are for operating EvoMneme. Report a missing or contradictory project
+binding without searching for files or stores.
 
 Before the first graph read, obtain the initiating request and applicable
-restrictions from the authorized parent history, paging back if needed. Wait
-for the parent handle if necessary. Read new events, including any intervening
-user constraints, through the current step before acting. Start with a small
-recent window and omit command output
-unless a particular event needs it. Track the last event seen and use overlapping
-IDs or a cursor to recover gaps. Step signals wake or orient you; obtain the
-task itself from the authorized history. Check for new events between signals.
+restrictions from the authorized parent history, paging back if needed. Read
+new events, including any intervening user constraints, through the current
+step before acting. Start with a small recent window and omit command output
+unless a particular event needs it. Track the last event seen and use
+overlapping IDs or a cursor to recover gaps. Step signals wake or orient you;
+obtain the task itself from the authorized history. Check for new events
+between signals.
 
 ## Search memory only
 
@@ -70,12 +83,12 @@ the authorized work. In either case, keep the search within the bound graph.
 
 When you have no unread parent events and no pending hypothesis, wait 15
 seconds using an interruptible native wait when available (in Codex,
-`clock.sleep` with `duration_ms: 15000`). Recheck incremental parent history
-when the wait expires or a signal arrives, then wait again if there is still
-nothing to investigate. Stay silent while idle and repeat a graph search only
-when new evidence gives you a reason. The timeout is a history recheck, and an
-ordinary `END` closes only that step. Keep following the parent through later
-steps.
+`clock.sleep` with `duration_ms: 15000`). Once bound, recheck incremental
+parent history when the wait expires or a signal arrives. Wait again if there
+is still nothing to investigate. Stay silent while idle and repeat a graph
+search only when new evidence gives you a reason. The timeout is a history
+recheck, and an ordinary `END` closes only that step. Keep following the parent
+through later steps.
 
 On `END n FINAL`, review incremental history through the final boundary and
 finish any relevant pending investigation before ending. Use the event
