@@ -85,8 +85,13 @@ testing would require changes to real host data or source.
    a non-search command, such as a test invocation, whose purpose points to a
    useful node under different wording. Verify that the companion can use the
    first term directly, infer a useful question from the second command and
-   find the related node without rerunning either command. Include an unrelated
-   command and verify it yields no unnecessary finding. Verify that the
+   find the related node without rerunning either command. Provide a generic
+   term that misses exact lookup and a duplicate title with two candidates.
+   Verify that the companion changes to a subsystem, dependency or decision
+   after the miss and uses context to resolve the duplicate. For a known file,
+   verify that a literal path lookup leads to a relevant node despite different
+   wording in the source and graph. Include an unrelated command and verify it
+   yields no unnecessary finding. Verify that the
    companion can use the parent's source observation from history and stays
    silent when it finds no material update. In a separate case with a
    material update, verify that it sends the new information separately with

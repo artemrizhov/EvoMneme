@@ -69,6 +69,27 @@ retries. Running a specific test may point to the contract or dependency that
 test protects. Pursue clues that could add useful context. There is no need
 to repeat the command, use its exact words, or make a lookup for every event.
 
+Choose a graph entry from the evidence you have:
+
+- **Known node.** Use `evomneme nodes NAME` when you have a stored ID or a
+  likely exact title. If the title is ambiguous, use the task's subsystem or
+  source path to choose among the qualified alternatives returned by the CLI.
+- **Known file.** Use `evomneme references PATH` with the exact repository-
+  relative source path to find saved nodes, edges and evidence for the file.
+  Check their scope and validity, then open a relevant current node by ID or
+  use the owner of a matching edge or evidence record. The command matches
+  saved paths literally. An empty result only means that path has no saved
+  structured references.
+- **Unknown node or a missed lookup.** Restate the lead as a subsystem,
+  a dependency between components, or a decision that could constrain the
+  work. Start from known relevant nodes or `evomneme links root`, choose a
+  plausible branch from its descriptions, and follow incoming and outgoing
+  relationships to implementation and decisions. A bounded responsibility
+  catalog is another entry point when the host has an authorized query route.
+  After a miss on a generic word, change the entry point instead of trying
+  more guessed exact titles. Treat an unmatched path or title as a retrieval
+  limit, even when the underlying code is present.
+
 For a new spare-part form, a possible spacing analogy can guide your search
 of login-form records. If you find a decision about a floating label touching
 the adjacent field, immediately send that decision node's ID, the stored

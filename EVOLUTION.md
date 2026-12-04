@@ -1,5 +1,12 @@
 # Operational evolution
 
+## 2026-12-04 — Change graph entry after an exact lookup misses
+
+The companion tried a sequence of generic words as exact node names and found
+no usable cards. It now chooses an entry by known node, literal source path,
+subsystem, dependency or decision. The workflow check covers a miss, an
+ambiguous title and a file whose saved graph nodes use different wording.
+
 ## 2026-12-04 — Use parent commands as retrieval clues
 
 The companion can use any task-relevant command in parent history as a lead.
