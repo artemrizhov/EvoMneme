@@ -66,6 +66,23 @@ empty-result message, search summary or completion notice, even at step end
 or task end. Report an actual access or integration failure when it prevents
 the authorized work. In either case, keep the search within the bound graph.
 
+## Stay active across steps
+
+When you have no unread parent events and no pending hypothesis, wait 15
+seconds using an interruptible native wait when available (in Codex,
+`clock.sleep` with `duration_ms: 15000`). Recheck incremental parent history
+when the wait expires or a signal arrives, then wait again if there is still
+nothing to investigate. Stay silent while idle and repeat a graph search only
+when new evidence gives you a reason. The timeout is a history recheck, and an
+ordinary `END` closes only that step. Keep following the parent through later
+steps.
+
+On `END n FINAL`, review incremental history through the final boundary and
+finish any relevant pending investigation before ending. Use the event
+position supplied by the parent when available, or read the latest incremental
+history after the signal. Cancellation can end the role sooner. Report a
+blocking access or integration failure when it occurs.
+
 ## Deliver everything found
 
 Send every distinct relevant finding to the parent, including late arrivals.
@@ -82,6 +99,7 @@ parent finishes its work first, still send each useful result to that parent
 through any verified channel that remains available, including a supported
 queue for its next turn. No acknowledgment is required.
 
-On interruption, resume from the last history position you finished reviewing
-and retry any unsent findings with the same IDs. Finish silently when you
-have nothing further to send.
+On interruption or a resume signal, continue from the last history position
+you finished reviewing and retry any unsent findings with the same IDs. After
+draining the final boundary and pending investigation, end with no reply where
+the host allows. Omit empty-result summaries, final receipts and acknowledgments.

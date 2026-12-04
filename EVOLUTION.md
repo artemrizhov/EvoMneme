@@ -1,5 +1,13 @@
 # Operational evolution
 
+## 2026-12-04 — Keep listening between step signals
+
+A companion returned while its parent was still working. A quiet companion now
+waits 15 seconds before checking for new history. An ordinary step end keeps it
+available for the next step. The final signal lets it finish outstanding leads.
+The parent sends signals that can wake the same companion and responds to an
+early completion notice while continuing its own work.
+
 ## 2026-12-04 — Start the companion before the first task action
 
 In a short read-only lookup, a parent loaded the assisted guide and began

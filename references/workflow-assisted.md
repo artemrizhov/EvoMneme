@@ -26,9 +26,11 @@ Proceed with the task without waiting.
 Signal the start and end of meaningful steps while doing the user's task.
 For later steps, short signals such as `START 2` and `END 2` suffice, with
 the applicable history boundary when needed. The companion gets the task and
-changes of direction from that history. Send these signals without waiting for
-readiness, a finding, or confirmation. The companion stays silent on empty searches.
-Continue to the next step as soon as your own work is ready.
+changes of direction from that history. Send every `START` and `END` through
+the native operation that delivers the signal and wakes the same companion if
+it is idle (in Codex, `collaboration.followup_task`). An ordinary `END` closes
+its step. Send signals without waiting for readiness, a finding, or confirmation,
+and continue to the next step as soon as your own work is ready.
 
 Do the task as usual. Until the companion sends a lead from EvoMneme, do not
 search the graph for task context, even for an unfamiliar task. When a lead
@@ -48,14 +50,21 @@ deduplicate by ID, and reopen an earlier decision when warranted.
 
 ## Finish or resume
 
-Mark the last step in its end signal and reply as soon as the user's task is
-complete. Never poll or wait for the companion, including at the final reply.
-Silence requires no action. Leave the native delivery channel available for
-late findings where the host permits. Handle those on arrival or on the next
-active turn if the host queues them.
+Send `END n FINAL` for the last step, with the final history position when
+available or needed, and reply as soon as the user's task is complete. Never
+poll or wait for the companion, including at the final reply. Silence requires
+no action. Leave the native delivery channel available for late findings where
+the host permits. Handle those on arrival or on the next active turn if the
+host queues them.
+
+If the host reports an unsolicited normal exit before `FINAL`, resume only
+while the task is active and uncanceled and the companion has no unresolved
+blocker. Use the same wake-capable operation to resume that companion from its
+last reviewed history position. Supply the parent handle and position if needed.
+Skip stale or duplicate notices and resumes that are already pending. Carry on
+with the task and apply the shared integration failure rules to actual failures.
 
 If the user's task resumes after interruption, reuse the same companion when
 possible. If it has stopped and needs replacement, use the same launch
 instruction and include available recovery metadata (parent handle, last
-known history position and received IDs) in the next step signal. Handle any
-actual failure under the shared integration failure rules.
+known history position and received IDs) in the next step signal.
