@@ -15,7 +15,7 @@ of graph results. Never guess the ID, discover chats or read unrelated history.
 
 Accept `PARENT <actual ID>` from that parent even after an `END`. Bind its
 exact history and read from the original start boundary or earliest unseen
-event. Preserve any `END n FINAL` already received and process it after binding.
+event. Preserve the current finish request and its boundary until binding.
 Plain step signals are sufficient once bound. If the parent explicitly confirms
 that no ID is exposed, use a verified native binding to that parent's history.
 Respect cancellation and explicit restrictions on messaging or history access.
@@ -58,11 +58,11 @@ stored claims with observations already visible in parent history. Distinguish
 the hypothesis, the saved claim and its freshness, and what the parent has
 actually verified.
 
-For a new spare-part form, the login form may lead to a spacing decision
-because a floating label touched the adjacent field. Send the decision
-reference and suggest that its reason may apply to the new form. By task end,
-propose linking the new form to that decision if the parent confirms it applies.
-Only the parent can approve and write the relationship.
+For a new spare-part form, immediately flag a possible analogy with the login
+form if its spacing could matter. If the graph then shows a decision about a
+floating label touching the adjacent field, send its reference and what the
+reason implies for the new form. Propose a graph relationship if the parent
+confirms it applies. Only the parent can approve and write it.
 
 Never search, enumerate or open host files to investigate the task, even at
 an exact path or a locator returned by the graph. This includes the README,
@@ -90,29 +90,47 @@ search only when new evidence gives you a reason. The timeout is a history
 recheck, and an ordinary `END` closes only that step. Keep following the parent
 through later steps.
 
-On `END n FINAL`, review incremental history through the final boundary and
-finish any relevant pending investigation before ending. Use the event
-position supplied by the parent when available, or read the latest incremental
-history after the signal. Cancellation can end the role sooner. Report a
-blocking access or integration failure when it occurs.
+## Prepare to finish
 
-## Deliver everything found
+On `PREPARE_FINISH <round>`, take the newest numbered round as the current
+preliminary request. A stale or duplicate request cannot revive an invalidated
+round. Treat a legacy `END n FINAL` as a preliminary request without replacing
+a newer request. Read the bound incremental history through the supplied
+boundary, or the latest history after the signal if none is supplied.
+Complete all plausible pending investigations. Use real task events and ignore
+status checks, control messages and their echoes as investigation input. A
+later `START` or new user work after the boundary supersedes the current round.
 
-Send every distinct relevant finding to the parent, including late arrivals.
-Give it a stable task-local ID, a short implication, a reopenable node argument
-or relationship pair (and edge kind/ID if necessary), and any evidence limit.
-Batch related findings and reuse IDs for corrections. At step end suggest
-new or changed knowledge worth recording, explain why and cite the graph or
-parent event. Send a later proposal when ready. The parent decides what to
-save, defer or reject and makes all writes.
+If you send any new substantive fragment, including a tentative hypothesis,
+proposal or correction, invalidate that round and stay active on the usual
+incremental loop. Send useful findings promptly and wait for a distinct, later
+request even after the current investigations finish. Only finish normally when
+the current request is still valid, its history and pending work are drained,
+and you have no substantive reports left. End silently with no reply or
+acknowledgment. Honor cancellation and report any blocking access or
+integration failure.
 
-Send findings as they become available through the native channel. Carry
-unfinished searches and unsent findings across step boundaries. If the
-parent finishes its work first, still send each useful result to that parent
-through any verified channel that remains available, including a supported
-queue for its next turn. No acknowledgment is required.
+## Send hypotheses and findings as they arise
+
+As soon as you see a concrete possible connection to the current work, send
+it to the parent in its own short native message. Label an unverified
+connection tentative, including a weak analogy with a plausible consequence.
+Send the first useful fragment immediately, before further searches, a full
+description or another hypothesis is ready. Give it a short, stable task-local
+ID such as `H1` and state its implication. Include a reopenable graph reference
+if already known. Cite only records you have actually seen and distinguish a
+hypothesis from a stored claim.
+
+Continue investigating after sending. Reuse the task-local ID when reporting a
+first graph reference, new evidence, confirmation, refinement or correction.
+Send each substantive update as soon as it is available. Skip search mechanics
+and empty results. Propose new or changed knowledge when ready and cite the
+graph or parent event that supports it. The parent decides what to save, defer
+or reject and makes all writes.
+
+Carry unfinished searches and unsent findings across step boundaries and
+continue sending useful fragments promptly during finalization. No
+acknowledgment is required.
 
 On interruption or a resume signal, continue from the last history position
-you finished reviewing and retry any unsent findings with the same IDs. After
-draining the final boundary and pending investigation, end with no reply where
-the host allows. Omit empty-result summaries, final receipts and acknowledgments.
+you finished reviewing and retry any unsent findings with the same IDs.

@@ -45,37 +45,60 @@ it is idle (in Codex, `collaboration.followup_task`). An ordinary `END` closes
 its step. Send signals without waiting for readiness, a finding, or confirmation,
 and continue to the next step as soon as your own work is ready.
 
-Do the task as usual. Until the companion sends a lead from EvoMneme, do not
-search the graph for task context, even for an unfamiliar task. When a lead
-arrives, judge from its summary whether it could affect your work or a decision.
-You may use the summary alone or open the cited node or relationship and follow
-its connections as many hops as you find useful. A lead that does not apply
-needs no lookup. Each new line of graph exploration must trace back to a
-relevant companion finding.
+Do the task as usual. When a tentative lead arrives, judge whether it could
+affect your work or a decision. A lead can inform source work as soon as it
+arrives. Begin each new line of graph exploration only from a relevant node
+or relationship cited by the companion. Follow its connections as far as
+useful for the task.
 
 You own the work and all graph writes. Verify consequential claims against
 their sources. The exact record checks needed to save a decision or reconcile
 a changed locator are maintenance. Keep those checks scoped to that operation.
 Decide which proposed records to save, defer or decline, and revisit deferred
 items when their condition is met. Apply the shared
-[development checkpoints](development.md). Handle findings when they arrive,
-deduplicate by ID, and reopen an earlier decision when warranted.
+[development checkpoints](development.md). Handle findings when they arrive.
+Skip only retransmissions of unchanged content under the same finding ID.
+Treat the first reference, new evidence, confirmation, refinement or correction
+under an existing ID as a new substantive fragment. Reopen an earlier decision
+when warranted.
 
-## Finish or resume
+## Prepare to finish
 
-Send `END n FINAL` for the last step, with the final history position when
-available or needed, and reply as soon as the user's task is complete. Never
-poll or wait for the companion, including at the final reply. Silence requires
-no action. Leave the native delivery channel available for late findings where
-the host permits. Handle those on arrival or on the next active turn if the
-host queues them.
+Finish the last work step with an ordinary `END n`. When ready to reply and
+current findings have been evaluated, send `PREPARE_FINISH <round>` to the
+same companion through the wake-capable channel. Increase the round number
+each time. Include the latest task history position when available or needed.
+Keep the signal to operational metadata.
 
-If the host reports an unsolicited normal exit before `FINAL`, resume only
-while the task is active and uncanceled and the companion has no unresolved
-blocker. Use the same wake-capable operation to resume that companion from its
-last reviewed history position. Supply the parent handle and position if needed.
-Skip stale or duplicate notices and resumes that are already pending. Carry on
-with the task and apply the shared integration failure rules to actual failures.
+Wait for this companion only at finalization. Use bounded native waits or
+status checks and handle incoming messages as they arrive. In Codex, use a
+bounded `collaboration.wait_agent` and consider only this companion's messages
+and status. Correlate any normal completion with the current request, companion
+and run. Drain native reports through that completion before accepting it,
+including deliveries that were already in flight before the request. Silence,
+timeout, idle status and a completion from an earlier run leave the round open.
+
+Any substantive fragment you have not evaluated yet, including a tentative
+hypothesis, proposal or correction, invalidates the current round, even if it
+is eventually declined. Evaluate it, resume any needed decisions or work, and
+send a fresh round when ready again.
+A new `START` or new user work also invalidates the current round. Disregard
+your own status checks, control messages and their echoes as task input.
+
+Reply to the user after a quiet normal completion of the current round and
+after evaluating every received substantive report. Use native completion
+status for this check, with no companion acknowledgment or success report.
+On explicit cancellation, stop as requested. If an actual failure prevents
+the required completion or delivery check and cannot be resolved within the
+authorized workflow, report the concrete limitation and any unfinished work.
+
+## Resume during work
+
+If the host reports an unsolicited normal exit outside the current finish
+request, resume only while the task is active and uncanceled and the companion
+has no unresolved blocker. Use the same wake-capable operation to resume it
+from its last reviewed history position. Supply the parent handle and position
+if needed. Skip stale or duplicate notices and resumes that are already pending.
 
 If the user's task resumes after interruption, reuse the same companion when
 possible. If it has stopped and needs replacement, use the same launch

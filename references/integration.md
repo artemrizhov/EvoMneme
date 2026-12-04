@@ -16,10 +16,14 @@ An authorized session that finds an absent or unmatched preference performs the
 selection and updates its project instructions within its writable/approval
 boundaries. It can apply the verified rule to the current task and verify future
 automatic selection in a fresh session. For an existing working preference,
-reuse it while its tested conditions apply. If selection, persistence or
-fresh-session verification is blocked, report the specific limitation and
-leave that step incomplete. A failure of an existing configured integration
-remains subject to the live skill's failure rules.
+reuse it while its tested conditions apply, including the native message and
+completion observations required by assisted finalization. A test from before
+the finish handshake verifies only the behaviors it exercised. Verify the
+missing behavior and record the result without repeating unaffected connection
+checks. If selection, persistence or fresh-session verification is blocked,
+report the specific limitation and leave that step incomplete. A failure of an
+existing configured integration remains subject to the live skill's failure
+rules.
 
 ## Establish the connection
 
@@ -73,7 +77,8 @@ Use assisted in <verified environment and worktree context> when its tested
 agent capabilities and permissions apply to this task.
 After initialization and Assisted selection, the main agent starts or reuses
 one memory companion and sends START before the first task-specific operation,
-including file searches, even for a short read-only request. Continue without waiting.
+including file searches, even for a short read-only request. Continue task work
+without waiting. Follow the live assisted guide for finalization before replying.
 Use direct in <verified environment and worktree context for direct>.
 If no verified preference applies, the main agent follows the live skill's
 selection procedure and updates this rule.

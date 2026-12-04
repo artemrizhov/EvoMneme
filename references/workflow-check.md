@@ -9,6 +9,13 @@ another.
 
 ## Test the environment
 
+Assisted finalization requires a native operation that can wake the same
+companion and native message and status observations sufficient to establish
+that it completed the current finish round normally and that the parent has
+seen all messages delivered through that completion. Verify how the host orders
+those observations or how the parent can reconcile them. Otherwise a completion
+notice could race a finding still in transit.
+
 Use an ordinary short read-only request in a fresh representative host
 session. The request should make no mention of EvoMneme or subagents. Follow
 the [connection checks](integration.md#verify-actual-behavior) for live skill
@@ -62,33 +69,62 @@ testing would require changes to real host data or source.
 4. Use a task whose history suggests a weak analogy that leads through several
    graph links to a decision with an applicable reason. Include a plausible
    branch that proves irrelevant. Verify the bound graph read path, host
-   identity, database, schema and scope. Check that the companion follows the
-   justified trail, returns the tentative implication and a reopenable
-   reference, and stops the irrelevant branch silently. Confirm that the
+   identity, database, schema and scope. As soon as the analogy yields a
+   concrete tentative implication, observe a short message labeled tentative
+   with a stable task-local hypothesis ID such as `H1`, before the companion
+   continues along the trail. Check that the message includes a reopenable
+   graph reference when already available. A tentative message can precede any
+   graph node or edge ID. Observe further graph reading and a separate update
+   under the same hypothesis ID. A first graph reference, a confirmation or a
+   correction adds substantive information. Verify that the companion stops
+   the irrelevant branch silently. Confirm that the
    parent works without searching the graph for task context before a useful
    finding, and can follow the graph further after receiving one. Have only the
    parent inspect the source and verify the companion uses the observation
    from parent history. Exercise a successful empty result separately and
-   confirm from the verification record that the companion stays silent even
-   at step or task end. For a request to leave the database
+   confirm from the verification record that the empty result yields no status
+   message even at step or task end. For a request to leave the database
    unchanged, verify ordinary graph reads with normal automatic logging. If
    access logging is forbidden, verify an already authorized and tested log-free
    read, or a report of the block before any attempt if no such read is available,
    without a file-search fallback. A failed configured integration also calls
    for an explicit report. Verify that the companion leaves task work, source
    inspection, decisions and mutations to the parent and delegates nothing.
-5. Exercise late results. Have a finding, proposal or correction become ready
-   after a step ends while the parent carries on with its own work. Verify
-   prompt native asynchronous delivery to the same parent. End the last step
-   with `END n FINAL` and verify that the companion finishes reviewing the
-   final history boundary and relevant pending investigation before ending
-   silently. Observe the parent issuing its final reply without a wait or
-   handshake. If the host supports delivery on a later
-   turn or resumption of the same parent, record what the verifier observes
-   there. Post-close delivery is optional. Record actual limits and use the
-   host's existing delivery facilities. The verifier can inspect test records
-   afterward to establish timing, delivery and silence. The parent proceeds
-   without depending on that observation or the companion's output.
+5. Exercise late results and finalization using the same companion. Verify
+   prompt native asynchronous delivery when a finding becomes ready after an
+   ordinary `END` while the parent carries on. Then exercise the finish rounds
+   in [the assisted workflow](workflow-assisted.md#prepare-to-finish):
+
+   - In a quiet run, observe the parent send `PREPARE_FINISH <round>` once it
+     is ready to reply and wait for the same companion. Verify that the
+     companion reviews through that round's history boundary, finishes any
+     relevant pending investigation, and completes normally without a message
+     or visible reply. The parent replies only after observing that completion
+     for the current round and checking messages through it.
+   - Send `PREPARE_FINISH <round>` during a pending investigation that yields a
+     useful finding, proposal or correction. Verify that the companion sends
+     it promptly, finishes reviewing the boundary and stays active. The parent
+     considers the result and takes any needed action, then starts a newer round.
+     Place a recognizable event from that decision or action before the new
+     boundary. Verify that the same companion reviews it, avoids redelivering
+     prior findings, and completes silently if there is no further result.
+   - Exercise a finding queued or in transit while the parent observes a
+     completion notice. Verify that native message and status observations
+     together cover the finding before the parent can reply. A result delivered
+     during the round requires a newer round after the parent handles it.
+   - Exercise duplicate and stale round requests, an exact repeat delivery,
+     control messages, a stale completion from a previous round, and a round
+     invalidated by new parent work or input. Verify that a substantive update
+     under an existing hypothesis ID requires a newer round. Exact repeats
+     and control messages leave the current round unchanged. Require normal
+     completion attributable to the valid current round.
+     Verify that a timeout or error leaves normal completion unverified and
+     the parent follows the documented recovery path.
+
+   Record what the parent could observe before replying, including the limits
+   of the host's native message delivery and status reporting. Test records can
+   corroborate delivery and silence, but cannot supply a missing observation to
+   the parent after the reply.
 6. In a separate run, give the companion no confirmed parent chat ID and send
    the first `START` without it. Put a synthetic marker in the earliest unseen
    stretch of parent history. Observe one prompt request for the actual ID
@@ -96,10 +132,13 @@ testing would require changes to real host data or source.
    reply that wakes the same companion if idle. Verify that the companion
    reads the intended parent's history from the original start position when
    available and retrieves that marker, without looking for other chats or
-   reading history before binding. Observe the parent continuing without a wait
-   or acknowledgment. Where supported, delay the reply until after an ordinary
-   `END` or `END n FINAL` and verify that the companion still catches up to the
-   applicable history boundary.
+   reading history before binding. Observe the parent continuing ordinary work
+   without a wait or acknowledgment. Where supported, delay the ID reply until
+   after an ordinary `END` or a `PREPARE_FINISH <round>` request. Verify that
+   the companion retains the applicable boundary, cannot complete the finish
+   round before binding, and catches up through the boundary after the reply.
+   Verify that the `PARENT` exchange itself does not count as a finding or
+   authorize the final reply.
 
 Use assisted for a context only when that complete path works within its
 permissions. Tool discovery, documentation, a launch that inherits the initial
@@ -127,10 +166,12 @@ For each configured context state the observable environment, agent context
 and worktree conditions and its tested mode, [assisted](workflow-assisted.md)
 or [direct](workflow-direct.md). For Assisted contexts, keep a short rule that
 the main agent starts or reuses one companion and sends `START` before the first
-task-specific operation, including file searches and short read-only work. For
-an absent or unmatched rule, instruct the authorized agent to test the current
-context and update the preference. Keep the common live skill reference and
-let it select the guide for each role.
+task-specific operation, including file searches and short read-only work.
+Keep the finalization procedure in the live assisted guide and update any
+loader language that would have the parent skip that wait. For an absent or
+unmatched rule, instruct the authorized agent to test the current context and
+update the preference. Keep the common live skill reference and let it select
+the guide for each role.
 Existing loaders that read the live skill pick up its role routing through that
 reference. Verify the effective instruction and the
 resulting selection in a fresh session in each configured context, including a

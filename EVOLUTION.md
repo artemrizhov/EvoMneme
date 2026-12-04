@@ -1,5 +1,15 @@
 # Operational evolution
 
+## 2026-12-04 — Let late findings inform the final answer
+
+A finding sent after the user's final answer could sit unread until another
+turn. Ordinary steps still run independently. A companion now sends a tentative
+connection as soon as it notices one and follows up with evidence or corrections.
+Before replying, the parent signals preliminary completion and waits. A fresh
+finding reopens the work. Once it is handled, the parent starts a new round.
+Only a quiet completion of the current round ends the task. This replaces the
+earlier practice of relying on delivery after the final answer.
+
 ## 2026-12-04 — Keep listening between step signals
 
 A companion returned while its parent was still working. A quiet companion now
